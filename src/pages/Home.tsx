@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
+import { PartnerMarquee } from '../components/PartnerMarquee'
 import { ContactBand, FaqList, Steps } from '../components/ui'
-import { faqGroups, needs, partners, reviews, services, type Need } from '../data/site'
+import { faqGroups, needs, reviews, services, type Need } from '../data/site'
 
 const outcomes = [
   {
@@ -114,16 +115,7 @@ export function Home() {
       />
       <Hero />
 
-      <section className="partners">
-        <div className="wrap">
-          <h2>Registered with, accredited by or partnered with</h2>
-          <ul>
-            {partners.map((p) => (
-              <li key={p.name}><img src={p.src} alt={p.name} /></li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      <PartnerMarquee />
 
       <ServiceIndex />
 

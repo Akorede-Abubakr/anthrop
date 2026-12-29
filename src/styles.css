@@ -83,8 +83,12 @@ main:focus { outline: none; }
 /* Partners */
 .partners { padding-block: 2.5rem; border-bottom: 1px solid var(--line); }
 .partners h2 { font: 500 1rem/1.4 var(--body); letter-spacing: 0; color: var(--muted); }
-.partners ul { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem 2rem; margin-top: 1.25rem; }
-.partners img { width: auto; height: 4rem; }
+.partners-window { display: flex; justify-content: center; overflow: hidden; margin-top: 1.5rem; }
+/* Wider than the window, so logos enter and leave out of sight */
+.partners ul { --lap: 10s; position: relative; flex: none; width: max(100% + 22rem, 84rem); height: 5rem; container-type: inline-size; }
+.partners li { position: absolute; top: 0; left: 0; width: 0; animation: partners-across var(--lap) linear infinite; animation-delay: calc(var(--lap) / var(--count) * var(--i) * -1); }
+.partners li img { width: auto; max-width: none; height: 5rem; translate: -50%; }
+@keyframes partners-across { from { transform: translateX(0); } to { transform: translateX(100cqw); } }
 
 /* Service index */
 .service-index { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(2rem, 6vw, 6rem); }
@@ -297,8 +301,8 @@ main:focus { outline: none; }
 }
 
 @media (max-width: 48rem) {
-  .partners ul { display: grid; grid-template-columns: repeat(3, 1fr); }
-  .partners img { height: 3.25rem; max-width: 100%; object-fit: contain; object-position: left; }
+  .partners ul { width: 66rem; height: 3.5rem; }
+  .partners li img { height: 3.5rem; }
   .outcome-main { grid-template-columns: 1fr; }
   .outcome-main img { height: 15rem; }
   .training-teaser { grid-template-columns: 1fr 1fr; grid-template-rows: none; }
@@ -328,4 +332,7 @@ main:focus { outline: none; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
+  .partners ul { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem 2.5rem; width: min(100% - 2.5rem, 80rem); height: auto; }
+  .partners li { position: static; width: auto; }
+  .partners li img { height: 4rem; translate: none; }
 }
